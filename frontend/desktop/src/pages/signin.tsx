@@ -71,6 +71,10 @@ export default function SigninPage() {
 export async function getServerSideProps({ req, res, locales }: any) {
   const local = ensureLocaleCookie({ req, res, defaultLocale: 'en' });
 
+  // The signin document only varies by locale, so let the browser reuse it
+  // briefly instead of paying full server render time on every visit.
+  res.setHeader('Cache-Control', 'private, max-age=60, stale-while-revalidate=300');
+
   const queryClient = new QueryClient();
   const props = {
     ...(await serverSideTranslations(local, undefined, null, locales || [])),
