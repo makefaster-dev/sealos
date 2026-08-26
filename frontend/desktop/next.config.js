@@ -23,7 +23,10 @@ const nextConfig = {
   output: 'standalone',
   transpilePackages: ['@sealos/ui', 'sealos-desktop-sdk', '@sealos/driver'],
   experimental: {
-    outputFileTracingRoot: path.join(__dirname, '../')
+    outputFileTracingRoot: path.join(__dirname, '../'),
+    // Inline the critical CSS rules into the document and load the
+    // stylesheet asynchronously instead of render-blocking.
+    optimizeCss: true
   }
 };
 

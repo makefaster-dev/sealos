@@ -115,6 +115,7 @@
     "@vitejs/plugin-react": "^5.1.1",
     "@vitest/browser": "4.0.15",
     "@vitest/browser-playwright": "4.0.15",
+    "critters": "^0.0.25",
     "dotenv-cli": "^7.3.0",
     "prettier": "^2.8.8",
     "vite-tsconfig-paths": "^5.1.4",
