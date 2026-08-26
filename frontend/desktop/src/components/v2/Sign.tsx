@@ -10,11 +10,19 @@ import { OauthProvider } from '@/types/user';
 import Link from 'next/link';
 import { WechatIcon } from '@sealos/ui';
 import { gtmLoginStart } from '@/utils/gtm';
-import UsernamePasswordSignin from './UsernamePasswordSignin';
+import dynamic from 'next/dynamic';
 import { EmailSigninForm } from './EmailSigninForm';
 import { PhoneSigninForm } from './PhoneSigninForm';
-import { EmailCheckForm } from './EmailCheckForm';
-import { PhoneCheckForm } from './PhoneCheckForm';
+
+// Only rendered after a user action (password-mode button, modal verify
+// steps), so they are loaded on demand instead of in the entry bundle.
+const UsernamePasswordSignin = dynamic(() => import('./UsernamePasswordSignin'), { ssr: false });
+const EmailCheckForm = dynamic(() => import('./EmailCheckForm').then((m) => m.EmailCheckForm), {
+  ssr: false
+});
+const PhoneCheckForm = dynamic(() => import('./PhoneCheckForm').then((m) => m.PhoneCheckForm), {
+  ssr: false
+});
 
 interface SigninComponentProps {
   isModal?: boolean;
