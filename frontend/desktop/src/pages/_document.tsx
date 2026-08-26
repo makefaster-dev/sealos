@@ -6,7 +6,13 @@ import Script from 'next/script';
 interface MyDocumentProps {
   scripts?: any[];
   noscripts?: any[];
+  needsIconFont?: boolean;
 }
+
+// The icon-sprite script only backs desktop widgets; keep it off the
+// signed-out auth route so the entry page loads one fewer script.
+const ICONFONT_FREE_ROUTES = ['/signin'];
+
 class MyDocument extends Document<MyDocumentProps> {
   static async getInitialProps(ctx: DocumentContext) {
     const initialProps = await Document.getInitialProps(ctx);
@@ -15,17 +21,18 @@ class MyDocument extends Document<MyDocumentProps> {
     return {
       ...initialProps,
       scripts,
-      noscripts
+      noscripts,
+      needsIconFont: !ICONFONT_FREE_ROUTES.includes(ctx.pathname)
     };
   }
 
   render() {
-    const { scripts = [], noscripts = [] } = this.props;
+    const { scripts = [], noscripts = [], needsIconFont = true } = this.props;
 
     return (
       <Html lang="en">
         <Head>
-          <script src="/iconfont/iconfont.js" async></script>
+          {needsIconFont && <script src="/iconfont/iconfont.js" async></script>}
           <meta name="description" content="sealos cloud" />
           <meta name="theme-color" content="#FFFFFF" />
 

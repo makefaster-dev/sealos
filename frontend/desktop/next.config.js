@@ -22,8 +22,18 @@ const nextConfig = {
   swcMinify: isProduction,
   output: 'standalone',
   transpilePackages: ['@sealos/ui', 'sealos-desktop-sdk', '@sealos/driver'],
+  webpack(config, { isServer }) {
+    if (!isServer && config.optimization?.splitChunks) {
+      // Merge sub-30KB shared chunks so the entry needs fewer round trips.
+      config.optimization.splitChunks.minSize = 30000;
+    }
+    return config;
+  },
   experimental: {
-    outputFileTracingRoot: path.join(__dirname, '../')
+    outputFileTracingRoot: path.join(__dirname, '../'),
+    // Inline the critical CSS rules into the document and load the
+    // stylesheet asynchronously instead of render-blocking.
+    optimizeCss: true
   }
 };
 

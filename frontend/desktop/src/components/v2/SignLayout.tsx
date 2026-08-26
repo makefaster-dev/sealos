@@ -10,7 +10,14 @@ import { useTranslation } from 'next-i18next';
 import useSessionStore from '@/stores/session';
 import useSigninPageStore from '@/stores/signinPageStore';
 import { useRouter } from 'next/router';
-import { GitHubReauthPrompt } from './GitHubReauthPrompt';
+import dynamic from 'next/dynamic';
+
+// Only shown when a stored page action asks for it, so it stays out of the
+// entry bundle.
+const GitHubReauthPrompt = dynamic(
+  () => import('./GitHubReauthPrompt').then((m) => m.GitHubReauthPrompt),
+  { ssr: false }
+);
 
 export default function SignLayout({ children }: { children: React.ReactNode }) {
   const { i18n } = useTranslation();
